@@ -2,7 +2,9 @@
 # To remove executable and clean folder .o files $make clean
 # Variables del compilador y opciones
 CC = gcc
-CFLAGS = -Wall -Wextra -O2 -I/usr/local/include
+# -Wall -Wextra (eneables warnings and extra ones for debuggin)
+# -O2 --> Opt level 2 --> for speed and execution performance without increasing compile time much
+CFLAGS = -Wall -Wextra -I/usr/local/include 
 LDFLAGS = -L/usr/local/lib
 LDLIBS = -ltrexio
 
