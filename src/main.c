@@ -187,7 +187,7 @@ int main(int argc, char *argv[])
 
     double hf_energy;
     hf_energy = nuc_energy + hcore + get_2elec_hf(eri, mo_num, n_up);
-    printf("The HF energy is %.5f", hf_energy);
+    printf("The HF energy is %.8f\n", hf_energy);
 
     // Free allocated memory
     free(data);
