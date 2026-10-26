@@ -1,15 +1,16 @@
 # To compile the program use $make
 # To remove executable and clean folder .o files $make clean
+
 # Variables del compilador y opciones
 CC = gcc
-# -Wall -Wextra (eneables warnings and extra ones for debuggin)
+# -Wall -Wextra (enables warnings and extra ones for debugging)
 # -O2 --> Opt level 2 --> for speed and execution performance without increasing compile time much
-CFLAGS = -Wall -Wextra -I/usr/local/include 
+CFLAGS = -Wall -Wextra -O2 -Isrc -I/usr/local/include
 LDFLAGS = -L/usr/local/lib
-LDLIBS = -ltrexio
+LDLIBS = -ltrexio -lm
 
 # Directorios y archivos
-SRC = src/main.c
+SRC = src/main.c src/mp2_hf.c
 TARGET = my_co
 
 # Regla principal (por defecto al ejecutar 'make')
@@ -20,6 +21,6 @@ $(TARGET): $(SRC)
 
 # Regla para limpiar archivos ejecutables y objetos
 clean:
-	rm -f $(TARGET) *.o
+	rm -f $(TARGET) *.o src/*.o
 
 .PHONY: all clean
