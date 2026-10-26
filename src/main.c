@@ -1,6 +1,39 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdint.h> // Added for int32_t, int64_t
 #include <trexio.h>
+
+//      Helper function to SET a value at (i, j, k, l) --> i * N**3 + j * N**2 + k * N + l
+void set_eri(double *eri, int32_t N, int32_t i, int32_t j, int32_t k, int32_t l, double val)
+{
+    size_t idx = (size_t)i * N * N * N + (size_t)j * N * N + (size_t)k * N + (size_t)l;
+    eri[idx] = val;
+}
+
+//      Helper function to READ a value from (i, j, k, l)
+double get_eri(const double *eri, int32_t N, int32_t i, int32_t j, int32_t k, int32_t l)
+{
+    size_t idx = (size_t)i * N * N * N + (size_t)j * N * N + (size_t)k * N + (size_t)l;
+    return eri[idx];
+}
+
+//      HF 2 electr integral
+double get_2elec_hf(const double *eri, int32_t N, int32_t n)
+{
+    double e_2e = 0.0;
+
+    for (int i = 0; i < n; i++)
+    {
+        for (int j = 0; j < n; j++)
+        {
+            size_t idx_coul = (size_t)i * N * N * N + j * N * N + i * N + j;
+            size_t idx_exch = (size_t)i * N * N * N + j * N * N + j * N + i;
+
+            e_2e += 2 * eri[idx_coul] - eri[idx_exch];
+        }
+    }
+    return e_2e;
+}
 
 int main(int argc, char *argv[])
 {
@@ -24,8 +57,8 @@ int main(int argc, char *argv[])
     }
 
     // 2.2.3 Read nuclear repulsion energy
-    double energy; // Variable where the energy is read
-    rc = trexio_read_nucleus_repulsion(trexio_file, &energy);
+    double nuc_energy; // Variable where the energy is read
+    rc = trexio_read_nucleus_repulsion(trexio_file, &nuc_energy);
     // Check the return code to be sure reading was OK
     if (rc != TREXIO_SUCCESS)
     {
@@ -34,7 +67,7 @@ int main(int argc, char *argv[])
         exit(1);
     }
 
-    printf("Nuclear repulsion eng: %.4f au\n", energy);
+    printf("Nuclear repulsion eng: %.4f au\n", nuc_energy);
 
     // 2.2.4 Read electron counts and orbital numbers next:
     int32_t n_up = 0;
@@ -74,6 +107,15 @@ int main(int argc, char *argv[])
     }
     printf("first element of the core Hamiltonian matrix[0][0]: %.5f\n", data[0]);
 
+    // Compute the 1 electron integral term H_core
+    double hcore = 0.0;
+    for (int i = 0; i < n_up; i++)
+    {
+        hcore += data[mo_num * i + i]; // look for diagonal terms Hii in the 1 D array in mem
+    }
+    hcore *= 2;
+    printf("One electron term (Hcore): %.8f\n", hcore);
+
     // 2.2.6 Reading two elec integrals
     //      First get number of non-zero integrals
     int64_t n_integrals;
@@ -96,7 +138,7 @@ int main(int argc, char *argv[])
     double *const value = malloc(n_integrals * sizeof(double));
     if (value == NULL)
     {
-        fprintf(stderr, "Malloc failed for value");
+        fprintf(stderr, "Maladdgiloc failed for value");
         exit(1);
     }
 
@@ -118,6 +160,34 @@ int main(int argc, char *argv[])
            index[0], index[1], index[2], index[3]);
 
     printf("Value for first indices: %.8f\n", value[0]);
+
+    // Compute the 2 electron integral term
+    double *eri = (double *)calloc((size_t)mo_num * mo_num * mo_num * mo_num, sizeof(double));
+
+    //      Unpack the trexio integrals into 8 symm terms
+    for (int64_t n = 0; n < n_integrals; n++)
+    {
+        int32_t i = index[4 * n + 0];
+        int32_t j = index[4 * n + 1];
+        int32_t k = index[4 * n + 2];
+        int32_t l = index[4 * n + 3];
+        double val = value[n];
+
+        // Assign 'val' to all 8 permutational symmetry equivalents:
+        // <ij|kl>, <il|kj>, <kl|ij>, <kj|il>, <ji|lk>, <li|jk>, <lk|ji>, <jk|li>
+        set_eri(eri, mo_num, i, j, k, l, val);
+        set_eri(eri, mo_num, i, l, k, j, val);
+        set_eri(eri, mo_num, k, l, i, j, val);
+        set_eri(eri, mo_num, k, j, i, l, val);
+        set_eri(eri, mo_num, j, i, l, k, val);
+        set_eri(eri, mo_num, l, i, j, k, val);
+        set_eri(eri, mo_num, l, k, j, i, val);
+        set_eri(eri, mo_num, j, k, l, i, val);
+    }
+
+    double hf_energy;
+    hf_energy = nuc_energy + hcore + get_2elec_hf(eri, mo_num, n_up);
+    printf("The HF energy is %.5f", hf_energy);
 
     // Free allocated memory
     free(data);
