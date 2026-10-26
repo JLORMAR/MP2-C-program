@@ -26,13 +26,36 @@ double get_2elec_hf(const double *eri, int32_t N, int32_t n)
     {
         for (int j = 0; j < n; j++)
         {
-            size_t idx_coul = (size_t)i * N * N * N + j * N * N + i * N + j;
-            size_t idx_exch = (size_t)i * N * N * N + j * N * N + j * N + i;
+            size_t idx_coul = (size_t)i * N * N * N + (size_t)j * N * N + (size_t)i * N + (size_t)j;
+            size_t idx_exch = (size_t)i * N * N * N + (size_t)j * N * N + (size_t)j * N + (size_t)i;
 
-            e_2e += 2 * eri[idx_coul] - eri[idx_exch];
+            e_2e += 2.0 * eri[idx_coul] - eri[idx_exch];
         }
     }
     return e_2e;
+}
+
+double get_mp2_corr(const double *eri, const double *mo_eng, int32_t N, int32_t n)
+{
+    double mp2 = 0.0;
+    for (int i = 0; i < n; i++)
+    {
+        for (int j = 0; j < n; j++)
+        {
+            for (int a = n; a < N; a++)
+            {
+                for (int b = n; b < N; b++)
+                {
+                    size_t idx_coul = (size_t)i * N * N * N + (size_t)j * N * N + (size_t)a * N + (size_t)b;
+                    size_t idx_exch = (size_t)i * N * N * N + (size_t)j * N * N + (size_t)b * N + (size_t)a;
+                    double e_diff = 0.0;
+                    e_diff = mo_eng[i] + mo_eng[j] - mo_eng[a] - mo_eng[b];
+                    mp2 += eri[idx_coul] * (2.0 * eri[idx_coul] - eri[idx_exch]) / e_diff;
+                }
+            }
+        }
+    }
+    return mp2;
 }
 
 int main(int argc, char *argv[])
@@ -189,7 +212,35 @@ int main(int argc, char *argv[])
     hf_energy = nuc_energy + hcore + get_2elec_hf(eri, mo_num, n_up);
     printf("The HF energy is %.8f\n", hf_energy);
 
+    // MP2 Energy Calculation
+    //      Read HF orbital energies:
+    //      Allocate dynamically mem for 1D energ array on the heap
+    double *mo_eng = (double *)malloc((size_t)mo_num * sizeof(double));
+    if (mo_eng == NULL)
+    {
+        fprintf(stderr, "Malloc failed for one electron integrals matrix\n");
+        exit(1);
+    }
+
+    rc = trexio_read_mo_energy(trexio_file, mo_eng); // data is now declared as a 1D pointer not 2D array (double**)
+    if (rc != TREXIO_SUCCESS)
+    {
+        fprintf(stderr, "Error reading MOs Energies: %s\n", trexio_string_of_error(rc));
+        free(mo_eng); // free memory
+        exit(1);
+    }
+
+    //      Get the E_MP2 correction and the Corrected energy:
+    double mp2_energy;
+    double mp2_correction;
+    mp2_correction = get_mp2_corr(eri, mo_eng, mo_num, n_up);
+    mp2_energy = mp2_correction + hf_energy;
+
+    printf("The MP2 correction energy is %.8f\n", mp2_correction);
+    printf("The MP2 energy (E_HF + MP2_corr) is %.8f\n", mp2_energy);
+
     // Free allocated memory
+    free(mo_eng);
     free(data);
     free(index);
     free(value);
