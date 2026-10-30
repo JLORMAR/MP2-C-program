@@ -168,6 +168,7 @@ int main(int argc, char *argv[])
     print_summary_table(filename, n_up, mo_num, &res);
 
     // Free allocated memory
+    free(eri);
     free(mo_eng);
     free(data);
     free(index);
