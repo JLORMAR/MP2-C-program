@@ -17,10 +17,12 @@ jobs:
       - name: Install system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential libhdf5-dev
+          sudo apt-get install -y build-essential libhdf5-dev wget
 
       - name: Build and install TREXIO
         run: |
+          wget https://github.com/TREX-CoE/trexio/releases/download/v2.6.1/trexio-2.6.1.tar.gz
+          tar -xzf trexio-2.6.1.tar.gz
           cd trexio-2.6.1
           ./configure --prefix=/usr/local
           make -j$(nproc)
