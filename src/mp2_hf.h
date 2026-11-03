@@ -17,7 +17,7 @@ typedef struct
     double e_mp2_total;
 } EnergyResults;
 
-// Function prototypes
+//  helper functions for 4D ERI tensor indexing
 void set_eri(double *eri, int32_t N, int32_t i, int32_t j, int32_t k, int32_t l, double val);
 double get_eri(const double *eri, int32_t N, int32_t i, int32_t j, int32_t k, int32_t l);
 double get_1elec_hf(const double *data, int32_t N, int32_t n);

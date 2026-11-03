@@ -6,7 +6,7 @@ A modular C implementation for computing **Restricted Hartree-Fock (RHF)** and *
 
 ## Overview
 
-Electronic structure calculations often require post-Hartree-Fock correlation treatments to capture dispersion and dynamical electron correlation. This project reads molecular integrals and orbital data from TREXIO files (HDF5 format) and calculates:
+Electronic structure calculations often require post-Hartree-Fock correlation treatments to capture dispersion and dynamic electron correlation. This project reads molecular integrals and orbital data from TREXIO files (HDF5 format) and calculates:
 
 1. **Nuclear Repulsion Energy** ($E_{\mathrm{nn}}$)
 2. **One-Electron Core Hamiltonian Energy** ($E_{\mathrm{1e}}$)
@@ -21,7 +21,7 @@ Electronic structure calculations often require post-Hartree-Fock correlation tr
 
 ```text
 .
-├── AUTHORS                  # List of project contributors
+├── AUTHORS                  
 ├── LICENSE                  # Project license (MIT)
 ├── Makefile                 # Main build script for compilation and testing
 ├── README.md                # Project documentation and results summary

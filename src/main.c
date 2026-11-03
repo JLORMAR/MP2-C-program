@@ -51,7 +51,7 @@ int main(int argc, char *argv[])
     rc = trexio_read_mo_num(trexio_file, &mo_num);
     if (rc != TREXIO_SUCCESS)
     {
-        fprintf(stderr, "Error leyendo mo_num: %s\n", trexio_string_of_error(rc));
+        fprintf(stderr, "Error reading mo_num: %s\n", trexio_string_of_error(rc));
         exit(1);
     }
 
@@ -85,14 +85,14 @@ int main(int argc, char *argv[])
     int32_t *const index = malloc(4 * n_integrals * sizeof(int32_t));
     if (index == NULL)
     {
-        fprintf(stderr, "Malloc failed for index");
+        fprintf(stderr, "Malloc failed for index\n");
         exit(1);
     }
 
     double *const value = malloc(n_integrals * sizeof(double));
     if (value == NULL)
     {
-        fprintf(stderr, "Maladdgiloc failed for value");
+        fprintf(stderr, "Malloc failed for value\n");
         exit(1);
     }
 
@@ -104,7 +104,7 @@ int main(int argc, char *argv[])
                                    value);
     if (rc != TREXIO_SUCCESS)
     {
-        fprintf(stderr, "Error reading 1 elec integrals: %s\n", trexio_string_of_error(rc));
+        fprintf(stderr, "Error reading 2 elec integrals: %s\n", trexio_string_of_error(rc));
         free(index);
         free(value); // free memory
         exit(1);
@@ -112,6 +112,11 @@ int main(int argc, char *argv[])
 
     // Compute the 2 electron integral term
     double *eri = (double *)calloc((size_t)mo_num * mo_num * mo_num * mo_num, sizeof(double));
+    if (eri == NULL)
+    {
+        fprintf(stderr, "Calloc failed for eri tensor\n");
+        exit(1);
+    }
 
     //      Unpack the trexio integrals into 8 symm terms
     for (int64_t n = 0; n < n_integrals; n++)
@@ -140,7 +145,7 @@ int main(int argc, char *argv[])
     double *mo_eng = (double *)malloc((size_t)mo_num * sizeof(double));
     if (mo_eng == NULL)
     {
-        fprintf(stderr, "Malloc failed for one electron integrals matrix\n");
+        fprintf(stderr, "Malloc failed for MO energies\n");
         exit(1);
     }
 

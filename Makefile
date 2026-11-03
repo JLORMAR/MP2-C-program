@@ -19,8 +19,13 @@ all: $(TARGET)
 $(TARGET): $(SRC)
 	$(CC) $(CFLAGS) $(LDFLAGS) $(SRC) -o $(TARGET) $(LDLIBS)
 
+# Run complete test suite (unit tests and integration tests)
+test: $(TARGET)
+	$(MAKE) -C tests all
+
 # to clean executable files and object files
 clean:
 	rm -f $(TARGET) *.o src/*.o
+	$(MAKE) -C tests clean
 
-.PHONY: all clean
+.PHONY: all test clean

@@ -1,5 +1,12 @@
+# Executables and build artifacts
+hf_mp2_trexio_reader
 my_co
+tests/unit/run_unit
 *.o
+
+# Third-party source and IDE
 trexio-2.6.1/
 .vscode/
-data/
+
+# Ignore root data folder only (keep tests/data tracked)
+/data/

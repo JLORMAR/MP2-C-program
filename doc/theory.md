@@ -7,7 +7,7 @@ This document provides a comprehensive technical reference for the Hartree-Fock 
 ## 1. Physical Model and Mathematical Formulations
 
 ### 1.1 Closed-Shell Hartree-Fock (RHF)
-For a closed-shell system with $N$ electrons occupying $n = N/2$ spatial molecular orbitals, the total electronic ground-state energy within the Born-Oppenheimer approximation is:
+For a closed-shell system with $N$ electrons occupying $n = N/2$ spatial molecular orbitals, the total electronic ground-state energy within the BO approximation is:
 
 $$E_{\mathrm{total}} = E_{\mathrm{nn}} + E_{\mathrm{elec}}$$
 
@@ -19,27 +19,27 @@ Where:
 #### One-Electron Core Energy
 The one-electron term accounts for electron kinetic energy and electron-nuclear attraction:
 $$E_{\mathrm{1e}} = 2 \sum_{i=1}^{n} h_{ii}$$
-where $h_{ii} = \langle \phi_i | \hat{h}_{\mathrm{core}} | \phi_i \rangle$ are the diagonal elements of the core Hamiltonian matrix in the Molecular Orbital (MO) basis.
+where $h_{ii} = \langle \phi_i | \hat{h}_{\mathrm{core}} | \phi_i \rangle$ are the diagonal elements of the core Hamiltonian matrix in the MO basis.
 
-#### Two-Electron Coulomb and Exchange Energy
+#### Two-Electron Coulomb and Exchange energy
 The two-electron energy accounts for inter-electronic Coulomb repulsion and quantum exchange:
 $$E_{\mathrm{2e}} = \sum_{i=1}^{n} \sum_{j=1}^{n} \left[ 2 (ii|jj) - (ij|ji) \right]$$
-Here, $(ij|kl)$ denotes two-electron repulsion integrals (ERIs) in chemist's (Mulliken) notation:
+Here, $(ij|kl)$ denotes two-electron repulsion integrals (ERIs) in chemist's notation:
 $$(ij|kl) = \iint \phi_i^*(\mathbf{r}_1) \phi_j(\mathbf{r}_1) \frac{1}{|\mathbf{r}_1 - \mathbf{r}_2|} \phi_k^*(\mathbf{r}_2) \phi_l(\mathbf{r}_2) \, d\mathbf{r}_1 d\mathbf{r}_2$$
 
-The Coulomb integral $J_{ij} = (ii|jj)$ represents classical electrostatic interaction, while the exchange integral $K_{ij} = (ij|ji)$ arises from the Pauli exclusion principle (antisymmetry of the Slater determinant).
+The Coulomb integral $J_{ij} = (ii|jj)$ represents classical electrostatic interaction, while the exchange integral $K_{ij} = (ij|ji)$ come up from the Pauli exclusion principle (antisymmetry of the Slater determinant).
 
 ---
 
-### 1.2 Møller–Plesset Second-Order Perturbation Theory (MP2)
+### 1.2 Møller–Plesset Second-Order Perturbation theory (MP2)
 Hartree-Fock is a mean-field theory that neglects instantaneous electron correlation. Møller–Plesset perturbation theory partitions the electronic Hamiltonian as $\hat{H} = \hat{H}_0 + \hat{V}$, where $\hat{H}_0$ is the sum of Fock operators and $\hat{V}$ is the fluctuation potential.
 
 The leading non-vanishing correlation correction occurs at second order ($E_{\mathrm{MP2}}^{(2)}$):
 $$E_{\mathrm{MP2}} = \sum_{i, j \in \mathrm{occ}} \sum_{a, b \in \mathrm{virt}} \frac{(ia|jb) \left[ 2(ia|jb) - (ib|ja) \right]}{\epsilon_i + \epsilon_j - \epsilon_a - \epsilon_b}$$
 Where:
-* $i, j \in \{0, 1, \dots, n-1\}$ label occupied molecular orbitals.
-* $a, b \in \{n, n+1, \dots, N_{\mathrm{mo}}-1\}$ label unoccupied (virtual) molecular orbitals.
-* $\epsilon_p$ is the orbital energy of the $p$-th molecular orbital.
+* $i, j \in \{0, 1, \dots, n-1\}$ label occupied MOs.
+* $a, b \in \{n, n+1, \dots, N_{\mathrm{mo}}-1\}$ label virtual MOs.
+* $\epsilon_p$ is the orbital energy of the $p$-th MO.
 * The denominator $\Delta_{ij}^{ab} = \epsilon_i + \epsilon_j - \epsilon_a - \epsilon_b$ is strictly negative for ground-state stable configurations, ensuring $E_{\mathrm{MP2}} < 0$.
 
 ---

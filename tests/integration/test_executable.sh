@@ -25,10 +25,29 @@ if [ ! -f "$EXEC" ]; then
     exit 1
 fi
 
-printf "%-10s %16s %18s %12s   %s\n" "Molecule" "expected" "Calculated" "|Diff|" "status"
+printf "%-12s %14s %18s %12s   %s\n" "Test" "expected" "Calculated" "|Diff|" "status"
 echo "-----------------------------------------------------------------------------"
 
 n_pass=0; n_fail=0; n_warn=0
+
+# CLI checks: missing argument and non-existent file
+"$EXEC" >/dev/null 2>&1
+if [ $? -ne 0 ]; then
+    printf "%-12s %14s %18s %12s   %s\n" "CLI:no-arg" "exit!=0" "exit!=0" "-" "${GREEN}PASS${RESET}"
+    n_pass=$((n_pass + 1))
+else
+    printf "%-12s %14s %18s %12s   %s\n" "CLI:no-arg" "exit!=0" "exit==0" "-" "${RED}FAIL${RESET}"
+    n_fail=$((n_fail + 1))
+fi
+
+"$EXEC" "non_existent_file.h5" >/dev/null 2>&1
+if [ $? -ne 0 ]; then
+    printf "%-12s %14s %18s %12s   %s\n" "CLI:bad-file" "exit!=0" "exit!=0" "-" "${GREEN}PASS${RESET}"
+    n_pass=$((n_pass + 1))
+else
+    printf "%-12s %14s %18s %12s   %s\n" "CLI:bad-file" "exit!=0" "exit==0" "-" "${RED}FAIL${RESET}"
+    n_fail=$((n_fail + 1))
+fi
 
 for file in "$DATA_DIR"/*.h5; do
     base_name=$(basename "$file" .h5)
@@ -38,7 +57,7 @@ for file in "$DATA_DIR"/*.h5; do
     exit_code=$?
 
     if [ $exit_code -ne 0 ]; then
-        printf "%-10s %16s %18s %12s   %s\n" "$base_name" "-" "-" "-" "${RED}FAIL (crashed)${RESET}"
+        printf "%-12s %14s %18s %12s   %s\n" "$base_name" "-" "-" "-" "${RED}FAIL (crashed)${RESET}"
         n_fail=$((n_fail + 1))
         continue
     fi
@@ -46,13 +65,13 @@ for file in "$DATA_DIR"/*.h5; do
     calculated=$(echo "$output" | grep "TOTAL MP2 ENERGY" | awk '{print $5}')
 
     if [ -z "$calculated" ]; then
-        printf "%-10s %16s %18s %12s   %s\n" "$base_name" "-" "-" "-" "${RED}FAIL (parse error)${RESET}"
+        printf "%-12s %14s %18s %12s   %s\n" "$base_name" "-" "-" "-" "${RED}FAIL (parse error)${RESET}"
         n_fail=$((n_fail + 1))
         continue
     fi
 
     if [ ! -f "$ref_file" ]; then
-        printf "%-10s %16s %18s %12s   %s\n" "$base_name" "-" "$calculated" "-" "${YELLOW}WARN (no reference)${RESET}"
+        printf "%-12s %14s %18s %12s   %s\n" "$base_name" "-" "$calculated" "-" "${YELLOW}WARN (no reference)${RESET}"
         n_warn=$((n_warn + 1))
         continue
     fi
@@ -74,7 +93,7 @@ for file in "$DATA_DIR"/*.h5; do
         n_fail=$((n_fail + 1))
     fi
 
-    printf "%-10s %16s %18s %12s   %s\n" "$base_name" "$expected" "$calculated" "$diff" "$status"
+    printf "%-12s %14s %18s %12s   %s\n" "$base_name" "$expected" "$calculated" "$diff" "$status"
 done
 
 echo "============================================================================="

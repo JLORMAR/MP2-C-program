@@ -8,7 +8,7 @@ double get_1elec_hf(const double *data, int32_t N, int32_t n)
     {
         h_core += data[N * i + i]; // look for diagonal terms Hii in the 1 D array in mem
     }
-    return h_core *= 2.0;
+    return 2.0 * h_core;
 }
 
 // Helper function to SET a value at /(i, j, k, l) --> i * N**3 + j * N**2 + k * N + l
@@ -18,6 +18,7 @@ void set_eri(double *eri, int32_t N, int32_t i, int32_t j, int32_t k, int32_t l,
     eri[idx] = val;
 }
 
+//  function to GET a value at (i, j, k, l) from the 4D ERI tensor
 double get_eri(const double *eri, int32_t N, int32_t i, int32_t j, int32_t k, int32_t l)
 {
     size_t idx = (size_t)i * N * N * N + (size_t)j * N * N + (size_t)k * N + (size_t)l;

@@ -34,6 +34,19 @@ void test_1elec_hf()
     check("get_1elec_hf", -3.0, get_1elec_hf(data, N, n));
 }
 
+void test_1elec_off_diagonal()
+{
+    int32_t N = 2, n = 1;
+
+    // core Hamiltonian 2x2 with non-zero off-diagonal terms:
+    // H00 = -1.5, H01 = 42.0, H10 = 42.0, H11 = 0.5
+    double data[4] = {-1.5, 42.0,
+                      42.0,  0.5};
+
+    // expected: 2 * H00 = -3.0 (off-diagonal elements must not contribute)
+    check("test_1elec_off_diagonal", -3.0, get_1elec_hf(data, N, n));
+}
+
 void test_2elec_hf()
 {
     int32_t N = 2, n = 1;
@@ -60,6 +73,22 @@ void test_mp2_corr()
     free(eri);
 }
 
+void test_mp2_negative_definite()
+{
+    int32_t N = 2, n = 1;
+    // e_occ = -1.0, e_virt = 1.0 -> denominator = (-1.0 - 1.0 - 1.0 - 1.0) = -4.0
+    double mo_eng[2] = {-1.0, 1.0};
+    double *eri = calloc(16, sizeof(double));
+
+    // (i j | a b) = (0 0 | 1 1) = 0.3
+    set_eri(eri, N, 0, 0, 1, 1, 0.3);
+
+    // Numerator = (00|11) * [2*(00|11) - (00|11)] = 0.3 * (0.6 - 0.3) = 0.09
+    // E_MP2 = 0.09 / -4.0 = -0.0225 (strictly negative correlation energy)
+    check("test_mp2_negative_definite", -0.0225, get_mp2_corr(eri, mo_eng, N, n));
+    free(eri);
+}
+
 int main()
 {
     printf("=======================================================================\n");
@@ -70,8 +99,10 @@ int main()
     printf("---------------------------------------------------------------------\n");
 
     test_1elec_hf();
+    test_1elec_off_diagonal();
     test_2elec_hf();
     test_mp2_corr();
+    test_mp2_negative_definite();
 
     printf("=======================================================================\n");
     printf(" Summary: %d passed, %d failed\n", n_pass, n_fail);
