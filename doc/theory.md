@@ -22,12 +22,21 @@ $$E_{\mathrm{1e}} = 2 \sum_{i=1}^{n} h_{ii}$$
 where $h_{ii} = \langle \phi_i | \hat{h}_{\mathrm{core}} | \phi_i \rangle$ are the diagonal elements of the core Hamiltonian matrix in the MO basis.
 
 #### Two-Electron Coulomb and Exchange energy
-The two-electron energy accounts for inter-electronic Coulomb repulsion and quantum exchange:
-$$E_{\mathrm{2e}} = \sum_{i=1}^{n} \sum_{j=1}^{n} \left[ 2 (ii|jj) - (ij|ji) \right]$$
-Here, $(ij|kl)$ denotes two-electron repulsion integrals (ERIs) in chemist's notation:
-$$(ij|kl) = \iint \phi_i^*(\mathbf{r}_1) \phi_j(\mathbf{r}_1) \frac{1}{|\mathbf{r}_1 - \mathbf{r}_2|} \phi_k^*(\mathbf{r}_2) \phi_l(\mathbf{r}_2) \, d\mathbf{r}_1 d\mathbf{r}_2$$
+## Two-Electron Coulomb and Exchange Energy
 
-The Coulomb integral $J_{ij} = (ii|jj)$ represents classical electrostatic interaction, while the exchange integral $K_{ij} = (ij|ji)$ come up from the Pauli exclusion principle (antisymmetry of the Slater determinant).
+The two-electron energy accounts for inter-electronic Coulomb repulsion and quantum exchange:
+
+$$
+E_{2e} = \sum_{i=1}^{n} \sum_{j=1}^{n} \left[ 2(ii|jj) - (ij|ji) \right]
+$$
+
+Here, $(ij|kl)$ denotes two-electron repulsion integrals (ERIs) in chemist's notation:
+
+$$
+(ij|kl) = \iint \phi_i^*(\mathbf{r}_1) \phi_j(\mathbf{r}_1) \frac{1}{|\mathbf{r}_1 - \mathbf{r}_2|} \phi_k^*(\mathbf{r}_2) \phi_l(\mathbf{r}_2) \, d\mathbf{r}_1 d\mathbf{r}_2
+$$
+
+The Coulomb integral $J_{ij} = (ii|jj)$ represents classical electrostatic interaction, while the exchange integral $K_{ij} = (ij|ji)$ arises from the Pauli exclusion principle (antisymmetry of the Slater determinant).
 
 ---
 
