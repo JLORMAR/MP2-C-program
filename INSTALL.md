@@ -8,7 +8,7 @@ This guide details the prerequisites, compilation, execution, and testing proced
 
 To build and run this program, you will need:
 
-* **C Compiler**: `gcc` (version 9 or higher recommended) or `clang` with C99 support.
+* **C Compiler**: `gcc`.
 * **Build System**: GNU `make`.
 * **TREXIO Library**: `libtrexio` (v2.6.x or newer).
 * **C Standard Math Library**: `libm` (standard on Unix/Linux).

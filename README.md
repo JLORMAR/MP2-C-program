@@ -105,7 +105,29 @@ The implementation has been verified against reference quantum chemistry values:
 
 ## Contributors
 
-* **Jaime Lorente-Martinez** 
+* **Jaime Lorente-Martinez**
+
+---
+
+## Acknowledgements and References
+
+### Course Context & Acknowledgements
+This project was developed as part of the **Applied Computational Tools (ACT)** intensive course in the **Master in Theoretical Chemistry and Computational Modelling (MSc TCCM)** (September 2026):
+
+* **Course**: *Compilation, C and HPC* (ACT Intensive Course, MSc TCCM)
+* **Instructor**: Dr. Anthony Scemama
+* **Institution**: Laboratoire de Chimie et Physique Quantiques (LCPQ), Université de Toulouse / CNRS
+* Special thanks to Dr. Anthony Scemama for providing the course lectures, project guidelines, and molecular benchmark datasets.
+
+### Scientific References
+1. **TREXIO Library**:
+   > Posenitskiy, E., Chilkuri, V. G., Ammar, A., Hapka, M., Pernal, K., Shinde, R., Landinez Borda, E. J., Filippi, C., Nakano, K., Kohulák, O., Sorella, S., de Oliveira Castro, P., Jalby, W., López Ríos, P., Alavi, A., & Scemama, A. (2023).  
+   > *TREXIO: A file format and library for quantum chemistry.*  
+   > **The Journal of Chemical Physics**, 158(17), 174801. DOI: [10.1063/5.0148161](https://doi.org/10.1063/5.0148161)
+
+2. **Electronic Structure Theory (Hartree-Fock & MP2)**:
+   > Szabo, A., & Ostlund, N. S. (1996).  
+   > *Modern Quantum Chemistry: Introduction to Advanced Electronic Structure Theory.* Dover Publications.
 
 ---
 

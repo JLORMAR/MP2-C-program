@@ -4,11 +4,11 @@ This directory contains the testing infrastructure for the MP2/Hartree-Fock ener
 
 ## Layout
 
-*   **`unit/`**: Fast, isolated C tests that verify the core quantum chemistry math (e.g., `get_1elec_hf`, `get_mp2_corr`) using hardcoded dummy arrays, bypassing file I/O.
+*   **`unit/`**: Fast, C tests that verify the core quantum chemistry math (e.g., `get_1elec_hf`, `get_mp2_corr`) using hardcoded dummy arrays, bypassing file I/O.
 *   **`integration/`**: End-to-end bash scripts that run the compiled executable against TREXIO example files and verify the calculated energies.
 *   **`reference/`**: Text files containing the analytically expected Hartree-Fock and MP2 energies for accurate comparison.
 
-## Test Data (Fixtures)
+## Test Data 
 
 The integration procedure automatically iterates over the complete dataset provided for this exercise. The tests dynamically pull the TREXIO files from the root `data/` directory, evaluating the program against:
 
@@ -18,8 +18,6 @@ The integration procedure automatically iterates over the complete dataset provi
 *   `h2o.h5`
 *   `h3coh.h5`
 *   `hcn.h5`
-
-*(Note: The `data/README.org` provided with the dataset has been transformed into individual X.expected files, to the reference directory).*
 
 ## Running the Tests
 

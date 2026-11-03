@@ -93,3 +93,14 @@ $$\text{Index}(i, j, k, l) = i \cdot N^3 + j \cdot N^2 + k \cdot N + l$$
   * Hartree-Fock 2-electron term: $O(n_{\mathrm{occ}}^2)$
   * MP2 correlation energy: $O(n_{\mathrm{occ}}^2 \cdot n_{\mathrm{virt}}^2)$
 
+---
+
+## 4. References
+
+1. **TREXIO Library**:  
+   Posenitskiy, E., Chilkuri, V. G., Ammar, A., et al. (2023). *TREXIO: A file format and library for quantum chemistry.* *The Journal of Chemical Physics*, 158(17), 174801. DOI: [10.1063/5.0148161](https://doi.org/10.1063/5.0148161)
+2. **Standard Reference for Hartree-Fock & MP2**:  
+   Szabo, A., & Ostlund, N. S. (1996). *Modern Quantum Chemistry: Introduction to Advanced Electronic Structure Theory.* Dover Publications.
+3. **Course Reference**:  
+   Scemama, A. (2024–2026). *Compilation and C.* Applied Computational Tools (ACT), Master in Theoretical Chemistry and Computational Modelling (MSc TCCM), Laboratoire de Chimie et Physique Quantiques (LCPQ), Université de Toulouse / CNRS.
+
