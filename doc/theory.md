@@ -102,5 +102,5 @@ $$\text{Index}(i, j, k, l) = i \cdot N^3 + j \cdot N^2 + k \cdot N + l$$
 2. **Standard Reference for Hartree-Fock & MP2**:  
    Szabo, A., & Ostlund, N. S. (1996). *Modern Quantum Chemistry: Introduction to Advanced Electronic Structure Theory.* Dover Publications.
 3. **Course Reference**:  
-   Scemama, A. (2024–2026). *Compilation and C.* Applied Computational Tools (ACT), Master in Theoretical Chemistry and Computational Modelling (MSc TCCM), Laboratoire de Chimie et Physique Quantiques (LCPQ), Université de Toulouse / CNRS.
+   Scemama, A. (2026). *Compilation and C.* Applied Computational Tools (ACT), Master in Theoretical Chemistry and Computational Modelling (MSc TCCM), Laboratoire de Chimie et Physique Quantiques (LCPQ), Université de Toulouse / CNRS.
 

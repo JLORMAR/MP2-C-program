@@ -1,6 +1,6 @@
 #include "mp2_hf.h"
 
-// Hartree Fock energy functions
+// HF energy functions
 double get_1elec_hf(const double *data, int32_t N, int32_t n)
 {
     double h_core = 0.0;
@@ -11,7 +11,7 @@ double get_1elec_hf(const double *data, int32_t N, int32_t n)
     return 2.0 * h_core;
 }
 
-// Helper function to SET a value at /(i, j, k, l) --> i * N**3 + j * N**2 + k * N + l
+// helper function to SET a value at /(i, j, k, l) --> i * N**3 + j * N**2 + k * N + l
 void set_eri(double *eri, int32_t N, int32_t i, int32_t j, int32_t k, int32_t l, double val)
 {
     size_t idx = (size_t)i * N * N * N + (size_t)j * N * N + (size_t)k * N + (size_t)l;
@@ -66,12 +66,11 @@ double get_mp2_corr(const double *eri, const double *mo_eng, int32_t N, int32_t 
     return mp2;
 }
 
-// Print formatted calculation summary
 void print_summary_table(const char *filename, int32_t n_up, int32_t mo_num, const EnergyResults *res)
 {
     printf("\n===========================================================\n");
     printf("         QUANTUM CHEMISTRY MP2 ENERGY CALCULATION           \n");
-    printf("                    Made by Jaime Lorente-Martinez                            \n");
+    printf("                    Made by Jaime Lorente-Martinez          \n");
     printf("===========================================================\n");
     printf(" Input file               : %s\n", filename);
     printf(" Occupied orbitals        : %d\n", n_up);
