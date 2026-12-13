@@ -18,7 +18,9 @@ with $h_{ii} = \langle \phi_i | \hat{h}_{\mathrm{core}} | \phi_i \rangle$ the di
 
 TREXIO stores two-electron repulsion integrals (ERIs) in physicist's (Dirac) notation:
 
-$$\langle ij | kl \rangle = \iint \phi_i^*(\mathbf{r}_1)\phi_j^*(\mathbf{r}_2) \frac{1}{|\mathbf{r}_1 - \mathbf{r}_2|} \phi_k(\mathbf{r}_1)\phi_l(\mathbf{r}_2)\, d\mathbf{r}_1 d\mathbf{r}_2$$
+$$
+\langle ij | kl \rangle = \iint \phi_i^{\ast}(\mathbf{r}_1)\phi_j^{\ast}(\mathbf{r}_2) \frac{1}{|\mathbf{r}_1 - \mathbf{r}_2|} \phi_k(\mathbf{r}_1)\phi_l(\mathbf{r}_2)\, d\mathbf{r}_1 d\mathbf{r}_2
+$$
 
 In this notation, the Coulomb integral is $J_{ij} = \langle ij | ij \rangle$ and the exchange integral is $K_{ij} = \langle ij | ji \rangle$, giving:
 
