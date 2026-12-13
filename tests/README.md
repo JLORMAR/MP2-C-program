@@ -1,34 +1,23 @@
-# MP2 Energy Calculator Test Suite
+# Test Suite
 
-This directory contains the testing infrastructure for the MP2/Hartree-Fock energy calculator. The suite is divided into isolated mathematical checks and end-to-end execution validation.
+## Structure
 
-## Layout
-
-*   **`unit/`**: Fast, C tests that verify the core quantum chemistry math (e.g., `get_1elec_hf`, `get_mp2_corr`) using hardcoded dummy arrays, bypassing file I/O.
-*   **`integration/`**: End-to-end bash scripts that run the compiled executable against TREXIO example files and verify the calculated energies.
-*   **`reference/`**: Text files containing the analytically expected Hartree-Fock and MP2 energies for accurate comparison.
-
-## Test Data 
-
-The integration procedure automatically iterates over the complete dataset provided for this exercise. The tests dynamically pull the TREXIO files from the root `data/` directory, evaluating the program against:
-
-*   `c2h2.h5`
-*   `ch4.h5`
-*   `co2.h5`
-*   `h2o.h5`
-*   `h3coh.h5`
-*   `hcn.h5`
+* `unit/test_mp2_math.c`: Unit tests for `get_1elec_hf`, `get_2elec_hf`, and `get_mp2_corr` using small analytical matrices (no file I/O).
+* `integration/test_executable.sh`: Runs `hf_mp2_trexio_reader` on CLI error cases and on every `.h5` file in `tests/data/`, comparing the total MP2 energy against `tests/reference/*.expected` (tolerance $10^{-6}\ E_{\mathrm{h}}$).
+* `data/`: Benchmark TREXIO files (`c2h2.h5`, `ch4.h5`, `co2.h5`, `h2o.h5`, `h3coh.h5`, `hcn.h5`).
+* `reference/`: Expected total MP2 energies for each benchmark molecule.
 
 ## Running the Tests
 
-To compile and run the complete suite (both unit and integration tests), execute the following command from the repository root:
+From the repository root:
 
 ```bash
 make test
 ```
 
-To run only the integration tests across the .h5 files in the data/ directory:
+Or run unit / integration tests individually from `tests/`:
 
 ```bash
-./tests/integration/test_executable.sh
+make -C tests unit
+make -C tests integration
 ```

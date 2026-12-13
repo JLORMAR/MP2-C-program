@@ -69,9 +69,8 @@ double get_mp2_corr(const double *eri, const double *mo_eng, int32_t N, int32_t 
 void print_summary_table(const char *filename, int32_t n_up, int32_t mo_num, const EnergyResults *res)
 {
     printf("\n===========================================================\n");
-    printf("         QUANTUM CHEMISTRY MP2 ENERGY CALCULATION           \n");
-    printf("                    Made by Jaime Lorente-Martinez          \n");
-    printf("===========================================================\n");
+    printf("                    MP2 ENERGY CALCULATION (by Jaime)         \n");
+    printf("============================================================\n");
     printf(" Input file               : %s\n", filename);
     printf(" Occupied orbitals        : %d\n", n_up);
     printf(" Molecular orbitals      : %d\n", mo_num);
